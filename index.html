@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Who Is Your Favorite President?</title>
+  <meta name="description" content="Answer 20 questions and we will guess your favorite US president.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>★</text></svg>">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <p class="stars" aria-hidden="true">★ ★ ★</p>
+    <h1>Who Is Your Favorite President?</h1>
+  </header>
+
+  <main>
+    <noscript><p class="card">This quiz needs JavaScript to run.</p></noscript>
+
+    <section id="start" class="card">
+      <p>Answer 20 quick questions about what you value in a leader, and we will guess which of 44 US presidents is your favorite.</p>
+      <button type="button" id="begin" class="primary">Start the quiz</button>
+    </section>
+
+    <section id="quiz" class="card" hidden>
+      <p id="count" class="muted" aria-live="polite"></p>
+      <progress id="progress" aria-label="Quiz progress"></progress>
+      <h2 id="question" tabindex="-1"></h2>
+      <div id="choices"></div>
+      <button type="button" id="back" class="link">← Back</button>
+    </section>
+
+    <section id="result" class="card" hidden>
+      <p class="muted">Our guess for your favorite president</p>
+      <h2 id="name" tabindex="-1"></h2>
+      <p id="years" class="years"></p>
+      <p id="note"></p>
+      <div id="why">
+        <h3>What you seem to share</h3>
+        <ul id="traits"></ul>
+      </div>
+      <h3>Runners-up</h3>
+      <ol id="runners"></ol>
+      <button type="button" id="again" class="primary">Play again</button>
+    </section>
+  </main>
+
+  <footer>Just for fun. Matches rest on simplified, subjective ratings. Your answers never leave your browser.</footer>
+
+  <script src="data.js"></script>
+  <script src="scoring.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
