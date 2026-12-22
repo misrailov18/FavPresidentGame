@@ -23,10 +23,15 @@
     for (const id of ["start", "quiz", "result"]) $(id).hidden = id !== screen;
   }
 
+  function fillList(id, texts) {
+    $(id).replaceChildren(
+      ...texts.map((text) => Object.assign(document.createElement("li"), { textContent: text }))
+    );
+  }
+
   function renderQuestion() {
     const question = QUESTIONS[current];
     $("count").textContent = `Question ${current + 1} of ${QUESTIONS.length}`;
-    $("progress").max = QUESTIONS.length;
     $("progress").value = current;
     $("question").textContent = question.text;
     $("back").hidden = current === 0;
@@ -62,14 +67,8 @@
 
     const shared = Scoring.sharedTraits(answers, president, data);
     $("why").hidden = shared.length === 0;
-    $("traits").replaceChildren(
-      ...shared.map((text) => Object.assign(document.createElement("li"), { textContent: text }))
-    );
-    $("runners").replaceChildren(
-      ...rest.slice(0, 2).map(({ president: p }) =>
-        Object.assign(document.createElement("li"), { textContent: `${p.name} (${p.years})` })
-      )
-    );
+    fillList("traits", shared);
+    fillList("runners", rest.slice(0, 2).map(({ president: p }) => `${p.name} (${p.years})`));
 
     show("result");
     $("name").focus();
@@ -80,6 +79,7 @@
     current = 0;
     // A fresh order each game, kept while the player moves back and forth.
     orders = QUESTIONS.map((question) => shuffled(question.choices));
+    $("progress").max = QUESTIONS.length;
     show("quiz");
     renderQuestion();
   }

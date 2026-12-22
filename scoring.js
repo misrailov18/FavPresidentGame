@@ -32,18 +32,21 @@
       .sort((x, y) => y.score - x.score);
   }
 
-  // Up to `count` traits where the user and president lean the same way most.
-  function sharedTraits(answers, president, data, count = 3) {
+  // Up to three traits where the user and president lean the same way most.
+  function sharedTraits(answers, president, data) {
     const user = userProfile(answers, data);
     return data.TRAITS
-      .map((trait, i) => ({ trait, strength: user[i] * president.traits[i] }))
+      .map((trait, i) => ({
+        text: president.traits[i] > 0 ? trait.high : trait.low,
+        strength: user[i] * president.traits[i],
+      }))
       .filter((t) => t.strength > 0)
       .sort((x, y) => y.strength - x.strength)
-      .slice(0, count)
-      .map(({ trait, strength }) => (president.traits[data.TRAITS.indexOf(trait)] > 0 ? trait.high : trait.low));
+      .slice(0, 3)
+      .map((t) => t.text);
   }
 
-  const scoring = { userProfile, similarity, rank, sharedTraits };
+  const scoring = { rank, sharedTraits };
   if (typeof module !== "undefined" && module.exports) module.exports = scoring;
   else root.Scoring = scoring;
 })(this);
