@@ -7,6 +7,17 @@
 
   let answers = [];
   let current = 0;
+  let orders = [];
+
+  // Fisher-Yates shuffle of a copy, so the quiz data itself is left alone.
+  function shuffled(items) {
+    const copy = items.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
 
   function show(screen) {
     for (const id of ["start", "quiz", "result"]) $(id).hidden = id !== screen;
@@ -21,7 +32,7 @@
     $("back").hidden = current === 0;
 
     $("choices").replaceChildren(
-      ...question.choices.map((choice) => {
+      ...orders[current].map((choice) => {
         const button = document.createElement("button");
         button.type = "button";
         button.className = "choice";
@@ -67,6 +78,8 @@
   function begin() {
     answers = [];
     current = 0;
+    // A fresh order each game, kept while the player moves back and forth.
+    orders = QUESTIONS.map((question) => shuffled(question.choices));
     show("quiz");
     renderQuestion();
   }
